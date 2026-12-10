@@ -1,30 +1,33 @@
 # METIS-CORE
 
-A pure Rust implementation of multilevel graph partitioning.
+How do you split a connected graph into balanced groups while cutting as few
+connections as possible? METIS-CORE implements multilevel graph partitioning
+in safe Rust. You can use it from a Rust program without a C compiler or an
+external METIS installation.
 
-**Review roles:** This repo uses
-[ROLES](https://github.com/giodl73-repo/CHARTER/tree/main/projects/roles), the `.roles` convention for
-repository-local review panels.
+<a href="https://giodl73-repo.github.io/METIS-CORE/"><img src="docs/images/grid-four-parts.png" alt="A six-by-six grid partitioned into four colored groups, with dashed lines marking edges between groups" width="850"></a>
 
-Multilevel graph partitioning — sometimes called the METIS algorithm after Karypis and Kumar's 1995/1998 papers — is the standard approach for partitioning large irregular graphs in scientific computing, mesh decomposition, and combinatorial optimization. This crate implements the algorithm from scratch in safe Rust with no C compiler required and no dependency on any external METIS library.
+*The browser explorer divides the bundled grid into four groups. Dashed
+lines mark edges that cross from one group into another.*
 
-METIS-style compatibility is envelope-based. A structurally valid partition or
-green local test run is not a claim of `gpmetis` cut-quality parity, broad
-production performance, or downstream ROUTE readiness.
+## Try a partition
 
----
+Open the [Rust/WASM explorer](https://giodl73-repo.github.io/METIS-CORE/),
+choose **Load grid example**, and select **Partition graph**. Compare the
+part weights and edge cut, then change the number of parts or switch from
+direct k-way to recursive bisection and run again. You can download the
+request and Rust report to keep the exact result.
 
-## Browser partition explorer
+The explorer also accepts a connected, undirected CSR graph. Its controls
+call the same Rust API. On the default replay path, a seed is specific to
+its target, so native and browser builds can return different assignments.
+The [build and scope guide](browser/explorer/README.md) describes the
+supported input and what the recorded result establishes.
 
-[Open the Rust/WASM explorer](https://giodl73-repo.github.io/METIS-CORE/): partition
-an authored or own connected, undirected CSR graph, inspect assignments/cut/part
-weights and retain original/current/LF-copy/request/report downloads. Controls
-invoke the unchanged native Rust API, without a C installation or server.
-By default, seed replay is target-specific: the same seed can produce different assignments
-and cuts on native64 and WASM32. No cross-target identity, browser/gpmetis quality
-parity, optimality, full formal verification, production speed or ROUTE readiness
-is established. See [build and scope](browser/explorer/README.md) and the
-[release wave](context/waves/2026-11-01-partition-browser/WAVE.md) for current gates.
+METIS-style compatibility is evaluated against a documented envelope.
+A structurally valid partition or green local test run is not a claim of `gpmetis` cut-quality parity, broad production performance, or downstream ROUTE readiness.
+
+[Review roles](https://github.com/giodl73-repo/CHARTER/tree/main/projects/roles)
 
 ## What It Does
 

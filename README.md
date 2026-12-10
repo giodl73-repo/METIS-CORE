@@ -24,6 +24,9 @@ its target, so native and browser builds can return different assignments.
 The [build and scope guide](browser/explorer/README.md) describes the
 supported input and what the recorded result establishes.
 
+METIS-style compatibility is evaluated against a documented envelope.
+A structurally valid partition or green local test run is not a claim of `gpmetis` cut-quality parity, broad production performance, or downstream ROUTE readiness.
+
 [Review roles](https://github.com/giodl73-repo/CHARTER/tree/main/projects/roles)
 
 ## What It Does

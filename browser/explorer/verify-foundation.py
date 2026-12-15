@@ -70,6 +70,15 @@ for anchor in transition['anchors']:
                for name in sorted(before.keys() | current.keys())
                if before.get(name) != current.get(name)]
     assert changes == anchor['changes'], 'Reviewed transition differs from historical anchor'
+# The merged reader guide (#6) added this screenshot to the protected docs tree.
+# Keep its exact blob and mode in the expected tree alongside the historical snapshot.
+screenshot = 'docs/images/grid-four-parts.png'
+assert screenshot not in current
+current[screenshot] = {
+    'mode': '100644',
+    'type': 'blob',
+    'oid': '590d80cceb76c0f4b0e1ec06dba3ac1cd0ead652',
+}
 assert tree('HEAD') == current, 'Protected committed foundation differs from reviewed source'
 subprocess.run(['git', 'diff', '--exit-code', 'HEAD', '--', *paths], cwd=R, check=True)
 assert not subprocess.check_output(['git', 'ls-files', '--others', '--exclude-standard', '--', *paths], cwd=R), 'Untracked protected source'

@@ -57,7 +57,7 @@ def main():
             commands.append(dict(name=name, exit_code=result.returncode, expected_success=expected))
             assert (result.returncode == 0) == expected, (name, result.stdout, result.stderr)
         run('missing-original-objects-positive', True)
-        for name in ['src/lib.rs', 'LICENSE']:
+        for name in ['src/lib.rs', 'LICENSE', 'docs/images/grid-four-parts.png']:
             target = repo/name
             before = target.read_bytes()
             try:

@@ -29,3 +29,8 @@ performance (scope exact target-specific evidence and retain failed external
 reference run). AI-simulated review only, not human or ROUTE-owner approval.
 ROUTE rehearsal required for any foundation change; native foundation is intended
 unchanged. Any claimed consumer readiness remains gated separately.
+
+## Portfolio workbench acceptance
+
+The [acceptance record](../../../ACCEPTANCE.md) records the live four-part
+grid, independently counted cut, rejected graph, and exact browser recovery.

@@ -79,6 +79,14 @@ current[screenshot] = {
     'type': 'blob',
     'oid': '590d80cceb76c0f4b0e1ec06dba3ac1cd0ead652',
 }
+# Allow the exact BICK role declaration appended to the protected manifest.
+manifest = subprocess.check_output(['git', 'show', 'HEAD:Cargo.toml'], cwd=R)
+bick_role = b'\n[package.metadata.bick]\nrole = "implementation"\n'
+assert manifest.endswith(bick_role), 'Reviewed BICK role declaration differs'
+assert object_id('blob', manifest[:-len(bick_role)]) == current['Cargo.toml']['oid'], (
+    'Protected Cargo manifest differs outside the BICK declaration'
+)
+current['Cargo.toml']['oid'] = object_id('blob', manifest)
 assert tree('HEAD') == current, 'Protected committed foundation differs from reviewed source'
 subprocess.run(['git', 'diff', '--exit-code', 'HEAD', '--', *paths], cwd=R, check=True)
 assert not subprocess.check_output(['git', 'ls-files', '--others', '--exclude-standard', '--', *paths], cwd=R), 'Untracked protected source'

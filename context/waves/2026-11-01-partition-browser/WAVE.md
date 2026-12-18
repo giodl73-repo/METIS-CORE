@@ -34,3 +34,17 @@ unchanged. Any claimed consumer readiness remains gated separately.
 
 The [acceptance record](../../../ACCEPTANCE.md) records the live four-part
 grid, independently counted cut, rejected graph, and exact browser recovery.
+
+## BICK role review
+
+On METIS-CORE base 5ef717b, the native partitioning library declares the
+implementation role and the standalone browser adapter declares the
+binary role. The browser package also contains the native parity entry
+point. Its path dependency on the native workspace remains visible in
+BICK as an advisory.
+
+The library exposes Partitioner and the coarsen, initialize, and refine
+extension traits over the existing graph and partition types. Keep
+those interfaces with the library while the browser calls its public
+partitioning API. The foundation guard recognizes only the exact
+appended BICK role stanza in the native manifest.

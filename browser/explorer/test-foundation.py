@@ -57,7 +57,7 @@ def main():
             commands.append(dict(name=name, exit_code=result.returncode, expected_success=expected))
             assert (result.returncode == 0) == expected, (name, result.stdout, result.stderr)
         run('missing-original-objects-positive', True)
-        for name in ['src/lib.rs', 'LICENSE', 'docs/images/grid-four-parts.png']:
+        for name in ['src/lib.rs', 'LICENSE', 'docs/images/grid-four-parts.png', 'Cargo.toml']:
             target = repo/name
             before = target.read_bytes()
             try:
@@ -65,6 +65,18 @@ def main():
                 run('reject-'+name, False)
             finally:
                 target.write_bytes(before)
+        target = repo/'Cargo.toml'
+        before = target.read_bytes()
+        changed = before.replace(b'role = "implementation"', b'role = "kit"')
+        assert changed != before
+        target.write_bytes(changed)
+        git('add', 'Cargo.toml')
+        git('-c', 'user.name=Guard control', '-c', 'user.email=guard@example.invalid',
+            'commit', '-m', 'Change protected role')
+        run('reject-committed-role-change', False)
+        git('revert', '--no-edit', 'HEAD', '-n')
+        git('-c', 'user.name=Guard control', '-c', 'user.email=guard@example.invalid',
+            'commit', '-m', 'Restore reviewed role')
         target = repo/'src/untracked_guard_probe.rs'
         try:
             target.write_bytes(b'// unexpected protected source\n')

@@ -48,3 +48,7 @@ extension traits over the existing graph and partition types. Keep
 those interfaces with the library while the browser calls its public
 partitioning API. The foundation guard recognizes only the exact
 appended BICK role stanza in the native manifest.
+
+Both workspaces passed BICK enforcement and locked offline Rust 1.95.0
+tests. Fresh-history guard checks accepted the reviewed manifests and
+rejected a committed role change. Hosted browser replay is pending.
